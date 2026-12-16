@@ -21,8 +21,8 @@ domain.
 - **GitHub:** https://github.com/Karofa-kristine/sprout-partnerships-portal
   (branch `main` — pushing to it is what you deploy from).
 - **Local project path:** `C:\Users\karofac_sprout\Downloads\peoplebox-client-portal`
-- **Old Render deployment** (`*.onrender.com`): effectively retired — the free
-  service went unreachable, which is why we moved to Vercel. Ignore it.
+- **Old Render deployment** (`*.onrender.com`): deleted (Dec 2026). The app runs
+  only on Vercel; `render.yaml` and the Render deploy guide were removed.
 
 ---
 
@@ -246,8 +246,7 @@ enhancements, cleanups, verifications, and ongoing maintenance.
 - [ ] **Confirm the partner experience** with a real partner-domain test account
       (peoplebox.ai / teamtailor.com / disprz.com / hubstaff.com) — view-only export,
       auto-redirect to their tab, locked tiles. Can't be verified from a @sprout.ph login.
-- [ ] **Decommission old Render services** if not already — both `*.onrender.com`
-      services are dead/retired; delete them in the Render dashboard to avoid confusion.
+- [x] **Decommission old Render services** — all `*.onrender.com` services deleted (Dec 2026).
 
 ### B. Billing tab (gold_billing_360) refinements — discussed, not done
 - [x] ~~Optional toggle to narrow from all invoices to Peoplebox-memo only~~ — DONE
@@ -299,7 +298,7 @@ enhancements, cleanups, verifications, and ongoing maintenance.
 4. After any change: `git add -A && git commit && git push` (auto-deploys), or
    `vercel --prod --yes`. Then hard-refresh the live site (Ctrl+Shift+R).
 
-Deploy/env detail lives in `VERCEL.md`. Original build notes in `README.md`/`DEPLOY.md`.
+Deploy/env detail lives in `VERCEL.md`. Original build notes in `README.md`.
 
 ---
 
