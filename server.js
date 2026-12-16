@@ -50,6 +50,28 @@ app.use((req, res, next) => {
 });
 
 app.use(express.json());
+
+// ── Session secret ───────────────────────────────────────
+// SESSION_SECRET signs the login cookie. If it were missing or a known
+// placeholder, anyone could forge a signed-in session. On any hosted or
+// production run (Vercel, Render, NODE_ENV=production) refuse to start
+// instead of falling back to an insecure default. Local development
+// (none of those set) still works without it, with a loud warning.
+const SESSION_SECRET = process.env.SESSION_SECRET;
+const DEV_SESSION_SECRET = 'dev-insecure-secret-change-me';
+const IS_HOSTED = Boolean(process.env.VERCEL || process.env.RENDER) ||
+  process.env.NODE_ENV === 'production';
+const SESSION_SECRET_PLACEHOLDERS = [DEV_SESSION_SECRET, 'replace-with-a-long-random-string'];
+const sessionSecretOk = typeof SESSION_SECRET === 'string' &&
+  SESSION_SECRET.length >= 32 &&
+  !SESSION_SECRET_PLACEHOLDERS.includes(SESSION_SECRET);
+if (!sessionSecretOk) {
+  const msg = 'SESSION_SECRET is missing, too short (needs 32+ characters) or a placeholder. ' +
+    'Set a long random value in the hosting environment variables.';
+  if (IS_HOSTED) throw new Error(msg);
+  console.warn('[security] ' + msg + ' Using an insecure development secret (local only).');
+}
+
 // Stateless, signed-cookie sessions. The whole session (just the small `user`
 // object) lives in the cookie, so no server-side store is needed — this works
 // identically on a persistent server and on serverless (e.g. Vercel), where
@@ -57,7 +79,7 @@ app.use(express.json());
 app.use(
   cookieSession({
     name: 'sppsess',
-    keys: [process.env.SESSION_SECRET || 'dev-insecure-secret-change-me'],
+    keys: [sessionSecretOk ? SESSION_SECRET : DEV_SESSION_SECRET],
     httpOnly: true,
     sameSite: 'lax',
     secure: String(process.env.SECURE_COOKIES) === 'true',
